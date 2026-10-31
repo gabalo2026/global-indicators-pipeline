@@ -8,8 +8,8 @@ def ensure_directory_exists(path: str) -> None:
 def file_exists(file: str) -> bool:
     return os.path.exists(file)
 
-def get_folder_path(base_path, dataset_name, batch_id):
-    return os.path.join(base_path, dataset_name, f"ingest_date={batch_id}")
+def get_folder_path(base_path, source, dataset_name, batch_id):
+    return os.path.join(base_path, source, dataset_name, f"ingest_date={batch_id}")
 
 def is_file_fresh(path: str, max_age_hours: float) -> bool:
     """True if the file exists and was modified within max_age_hours."""
