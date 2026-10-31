@@ -1,4 +1,6 @@
 import pytest
+import os
+import time
 from pathlib import Path
 
 import utils.file_utils as fu
@@ -53,3 +55,27 @@ def test_file_exists(tmp_path, file_name, expected, create_file):
     actual = fu.file_exists(file)
 
     assert actual == expected
+
+
+def _create_file(path, age_in_hours):
+    path.touch()
+
+    age_in_seconds = age_in_hours * 3600
+    access_time = modification_time = time.time() - age_in_seconds
+    os.utime(path, (access_time, modification_time))
+
+
+@pytest.mark.parametrize("file_name, age, limit, expected, create_file", [
+    ("fresh_file.txt", 1, 24, True, True),
+    ("stale_file.txt", 25, 24, False, True),
+    ("missing_file.txt", None, 24, False, False),
+], ids=["fresh_file", "stale_file", "missing_file"])
+def test_is_file_fresh(tmp_path, file_name, age, limit, expected, create_file):
+    file_path = tmp_path / file_name
+    if create_file:
+        _create_file(file_path, age)
+
+    actual = fu.is_file_fresh(file_path, limit)
+
+    assert actual == expected
+
