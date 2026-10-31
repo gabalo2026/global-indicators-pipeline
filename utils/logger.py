@@ -1,6 +1,8 @@
 import logging
 import sys
+import os
 
+from utils.file_utils import ensure_directory_exists
 from config.settings import Settings
 
 
@@ -20,6 +22,9 @@ def setup_logger(name: str = "pipeline") -> logging.Logger:
 
     # Format of each line: date - level - message
     formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
+
+    # Make sure the log folder exists before opening the file
+    ensure_directory_exists(os.path.dirname(Settings.LOG_FILE))
 
     # File handler: 
     file_handler = logging.FileHandler(Settings.LOG_FILE, encoding="utf-8")
