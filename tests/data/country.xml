@@ -1,0 +1,46 @@
+<wb:countries xmlns:wb="http://www.worldbank.org" page="1" pages="74" per_page="4" total="296">
+<wb:country id="ABW">
+<wb:iso2Code>AW</wb:iso2Code>
+<wb:name>Aruba</wb:name>
+<wb:region id="LCN" iso2code="ZJ">Latin America &amp; Caribbean </wb:region>
+<wb:adminregion id="" iso2code=""/>
+<wb:incomeLevel id="HIC" iso2code="XD">High income</wb:incomeLevel>
+<wb:lendingType id="LNX" iso2code="XX">Not classified</wb:lendingType>
+<wb:capitalCity>Oranjestad</wb:capitalCity>
+<wb:longitude>-70.0167</wb:longitude>
+<wb:latitude>12.5167</wb:latitude>
+</wb:country>
+<wb:country id="AFE">
+<wb:iso2Code>ZH</wb:iso2Code>
+<wb:name>Africa Eastern and Southern</wb:name>
+<wb:region id="NA" iso2code="NA">Aggregates</wb:region>
+<wb:adminregion id="" iso2code=""/>
+<wb:incomeLevel id="NA" iso2code="NA">Aggregates</wb:incomeLevel>
+<wb:lendingType id="" iso2code="">Aggregates</wb:lendingType>
+<wb:capitalCity/>
+<wb:longitude/>
+<wb:latitude/>
+</wb:country>
+<wb:country id="AFG">
+<wb:iso2Code>AF</wb:iso2Code>
+<wb:name>Afghanistan</wb:name>
+<wb:region id="MEA" iso2code="ZQ">Middle East, North Africa, Afghanistan &amp; Pakistan</wb:region>
+<wb:adminregion id="MNA" iso2code="XQ">Middle East, North Africa, Afghanistan &amp; Pakistan (excluding high income)</wb:adminregion>
+<wb:incomeLevel id="LIC" iso2code="XM">Low income</wb:incomeLevel>
+<wb:lendingType id="IDX" iso2code="XI">IDA</wb:lendingType>
+<wb:capitalCity>Kabul</wb:capitalCity>
+<wb:longitude>69.1761</wb:longitude>
+<wb:latitude>34.5228</wb:latitude>
+</wb:country>
+<wb:country id="AFR">
+<wb:iso2Code>A9</wb:iso2Code>
+<wb:name>Africa</wb:name>
+<wb:region id="NA" iso2code="NA">Aggregates</wb:region>
+<wb:adminregion id="" iso2code=""/>
+<wb:incomeLevel id="NA" iso2code="NA">Aggregates</wb:incomeLevel>
+<wb:lendingType id="" iso2code="">Aggregates</wb:lendingType>
+<wb:capitalCity/>
+<wb:longitude/>
+<wb:latitude/>
+</wb:country>
+</wb:countries>

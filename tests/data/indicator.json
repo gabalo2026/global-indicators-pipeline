@@ -1,0 +1,76 @@
+[
+    {
+        "page": 1,
+        "pages": 4389,
+        "per_page": 4,
+        "total": 17556,
+        "sourceid": "2",
+        "lastupdated": "2026-10-08"
+    },
+    [
+        {
+            "indicator": {
+                "id": "SP.POP.TOTL",
+                "value": "Population, total"
+            },
+            "country": {
+                "id": "ZH",
+                "value": "Africa Eastern and Southern"
+            },
+            "countryiso3code": "AFE",
+            "date": "2025",
+            "value": 788844284,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+        },
+        {
+            "indicator": {
+                "id": "SP.POP.TOTL",
+                "value": "Population, total"
+            },
+            "country": {
+                "id": "ZH",
+                "value": "Africa Eastern and Southern"
+            },
+            "countryiso3code": "AFE",
+            "date": "2024",
+            "value": 769280888,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+        },
+        {
+            "indicator": {
+                "id": "SP.POP.TOTL",
+                "value": "Population, total"
+            },
+            "country": {
+                "id": "ZH",
+                "value": "Africa Eastern and Southern"
+            },
+            "countryiso3code": "AFE",
+            "date": "2023",
+            "value": 750491370,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+        },
+        {
+            "indicator": {
+                "id": "SP.POP.TOTL",
+                "value": "Population, total"
+            },
+            "country": {
+                "id": "ZH",
+                "value": "Africa Eastern and Southern"
+            },
+            "countryiso3code": "AFE",
+            "date": "2022",
+            "value": 731821393,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+        }
+    ]
+]
