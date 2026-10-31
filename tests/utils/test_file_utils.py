@@ -39,3 +39,17 @@ def test_ensure_directory_exists_calling_twice(tmp_path):
     fu.ensure_directory_exists(folder_path)
 
     assert folder_path.is_dir()
+
+
+@pytest.mark.parametrize("file_name, expected, create_file", [
+    ("existing_file", True, True),
+    ("missing_file", False, False),
+], ids=["existing_file", "missing_file"])
+def test_file_exists(tmp_path, file_name, expected, create_file):
+    file = tmp_path / file_name
+    if create_file:
+        file.write_text("Hello World!")
+
+    actual = fu.file_exists(file)
+
+    assert actual == expected
