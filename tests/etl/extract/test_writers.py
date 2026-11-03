@@ -3,7 +3,7 @@ import json
 import os
 from lxml import etree
 
-from etl.extract.writers import write_json, write_bytes, write_xml
+from etl.extract.writers import write_json, write_bytes, write_xml, atomic_write
 from transformations.country import get_country_info
 from config.settings import Settings
 
@@ -197,3 +197,32 @@ def test_write_xml_real_data(country_root, tmp_path):
     actual_info = get_country_info(read_countries)
 
     assert actual_info == expected_info
+
+
+def test_atomic_write_failed_write_keeps_old_file(tmp_path):
+    file_path = tmp_path / "data.json"
+
+    records_01 = {"key01": "value 01"}
+
+    write_json(records_01, file_path)
+
+    records_02 = {"key02": {1, 2, 3}}
+
+    with pytest.raises(TypeError):
+        write_json(records_02, file_path)
+
+    with open(file_path, 'r', encoding="utf-8") as file:
+        actual_records = json.load(file)
+
+    assert records_01 == actual_records
+    assert not os.path.exists(tmp_path / "data.json.tmp")
+
+
+def test_atomic_write_missing_folder(tmp_path):
+    file_path = tmp_path / "missing_folder" / "data.json"
+
+    with pytest.raises(FileNotFoundError) as excinfo:
+        write_json({"key01": "value 01"}, file_path)
+
+    assert excinfo.value.__context__ is None
+    assert not os.path.exists(file_path.parent)
