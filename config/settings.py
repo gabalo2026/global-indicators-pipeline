@@ -55,8 +55,25 @@ class Settings:
     OWID_URL = "https://ourworldindata.org/grapher/<slug>.csv?v=1&csvType=full&useColumnShortNames=true"
     OWID_HEADERS = {"User-Agent": "global-indicators-pipeline/1.0 (learning project)"}
 
-    # Indicators
-    INDICATORS = [
-        {"code": "SP.POP.TOTL", "source": "worldbank_api"},
-        {"code": "co-emissions-per-capita", "source": "owid", "value_column": "emissions_total_per_capita"},
+    # Datasets
+    DATASETS = [
+        {
+            "code": "SP.POP.TOTL", 
+            "source": "world_bank", 
+            "category": "indicator",
+            "data_file": "data.json"
+        },
+        {
+            "code": "countries", 
+            "source": "world_bank", 
+            "category": "countries",
+            "data_file": "data.xml"
+        },
+        {
+            "code": "co-emissions-per-capita", 
+            "source": "owid", 
+            "category": "indicator", 
+            "value_column": "emissions_total_per_capita",
+            "data_file": "data.csv"
+        },
     ]
