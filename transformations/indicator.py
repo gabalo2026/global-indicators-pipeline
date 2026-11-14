@@ -1,6 +1,25 @@
+import pandas as pd
+
+
 def get_indicator_info(records):
     return [
         {"country": record["countryiso3code"], "date": record["date"], "value": record["value"]} 
         for record in records
     ]
 
+
+def world_bank_indicators_to_frame(records, indicator_code):
+    df = pd.DataFrame(get_indicator_info(records), columns=['country', 'date', 'value'])
+
+    # rename
+    df = df.rename(columns={'country': 'country_code', 'date': 'year'})
+    # add new columns
+    df["source"] = "world_bank"
+    df["indicator_code"] = indicator_code
+    # reorder the columns
+    df = df[['country_code', 'indicator_code', 'year', 'value', 'source']]
+    # change columns data type
+    df["year"] = df["year"].astype("int64")
+    df["value"] = df["value"].astype("float64")
+
+    return df

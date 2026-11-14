@@ -1,5 +1,6 @@
 import pytest
-from transformations.indicator import get_indicator_info
+import pandas as pd
+from transformations.indicator import get_indicator_info, world_bank_indicators_to_frame
 
 
 def test_get_indicator_info_real_data(indicator_data):
@@ -40,3 +41,60 @@ def test_get_indicator_info(records, expected_info):
     actual_info = get_indicator_info(records)
 
     assert actual_info == expected_info
+
+
+def test_world_bank_indicators_to_frame_real_data(indicator_data):
+    columns_names = ['country_code', 'indicator_code', 'year', 'value', 'source']
+    values = [
+        ["AFE", "SP.POP.TOTL", 2025, 788844284.0, "world_bank"],
+        ["AFE", "SP.POP.TOTL", 2024, 769280888.0, "world_bank"],
+        ["AFE", "SP.POP.TOTL", 2023, 750491370.0, "world_bank"],
+        ["AFE", "SP.POP.TOTL", 2022, 731821393.0, "world_bank"]
+    ]
+    expected_df = pd.DataFrame(values, columns=columns_names)
+
+    actual_df = world_bank_indicators_to_frame(indicator_data[1], "SP.POP.TOTL")
+
+    pd.testing.assert_frame_equal(actual_df, expected_df)
+
+
+def test_world_bank_indicators_to_frame_empty_list():
+    columns_names = ['country_code', 'indicator_code', 'year', 'value', 'source']
+
+    actual_df = world_bank_indicators_to_frame([], "SP.POP.TOTL")
+
+    assert list(actual_df.columns) == columns_names
+    assert len(actual_df) == 0
+    assert actual_df['year'].dtype == 'int64'
+    assert actual_df['value'].dtype == 'float64'
+
+
+def test_world_bank_indicators_to_frame_null_value():
+    indicator = [
+        {
+            "indicator": {
+                "id": "SP.POP.TOTL",
+                "value": "Population, total"
+            },
+            "country": {
+                "id": "ZH",
+                "value": "Africa Eastern and Southern"
+            },
+            "countryiso3code": "AFE",
+            "date": "2021",
+            "value": None,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+        }
+    ]
+
+    columns_names = ['country_code', 'indicator_code', 'year', 'value', 'source']
+    values = [
+        ["AFE", "SP.POP.TOTL", 2021, float("nan"), "world_bank"],
+    ]
+    expected_df = pd.DataFrame(values, columns=columns_names)
+
+    actual_df = world_bank_indicators_to_frame(indicator, "SP.POP.TOTL")
+
+    pd.testing.assert_frame_equal(actual_df, expected_df)
