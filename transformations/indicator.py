@@ -1,4 +1,5 @@
 import pandas as pd
+import io
 
 
 def get_indicator_info(records):
@@ -18,6 +19,27 @@ def world_bank_indicators_to_frame(records, indicator_code):
     df["indicator_code"] = indicator_code
     # reorder the columns
     df = df[['country_code', 'indicator_code', 'year', 'value', 'source']]
+    # change columns data type
+    df["year"] = df["year"].astype("int64")
+    df["value"] = df["value"].astype("float64")
+
+    return df
+
+
+def owid_indicators_to_frame(csv_bytes, indicator_code, value_column):
+    bytes_io = io.BytesIO(csv_bytes)
+    df = pd.read_csv(bytes_io)
+
+    # rename
+    df = df.rename(columns={'code': 'country_code', value_column: 'value'})
+    # add new columns
+    df["source"] = "owid"
+    df["indicator_code"] = indicator_code
+    # reorder the columns
+    df = df[['country_code', 'indicator_code', 'year', 'value', 'source']]
+    # removes the group rows (empty country code). 
+    # reset_index: avoid having gaps in the index
+    df = df.dropna(subset=["country_code"]).reset_index(drop=True)
     # change columns data type
     df["year"] = df["year"].astype("int64")
     df["value"] = df["value"].astype("float64")

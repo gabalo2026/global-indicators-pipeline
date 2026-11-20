@@ -1,7 +1,10 @@
 import pytest
 import pandas as pd
-from transformations.indicator import get_indicator_info, world_bank_indicators_to_frame
-
+from transformations.indicator import (
+    get_indicator_info, 
+    world_bank_indicators_to_frame,
+    owid_indicators_to_frame
+)
 
 def test_get_indicator_info_real_data(indicator_data):
     expected_info = [
@@ -98,3 +101,41 @@ def test_world_bank_indicators_to_frame_null_value():
     actual_df = world_bank_indicators_to_frame(indicator, "SP.POP.TOTL")
 
     pd.testing.assert_frame_equal(actual_df, expected_df)
+
+
+def test_owid_indicators_to_frame():
+    csv_bytes = b"entity,code,year,emissions_total_per_capita\n"
+    csv_bytes += b"Afghanistan,AFG,1949,0.0019921463\n"
+    csv_bytes += b"Asia (excl. China and India),,1950,0.53981173\n"
+    csv_bytes += b"Afghanistan,AFG,1950,\n"
+
+    indicator_code = "co-emissions-per-capita"
+    value_column = "emissions_total_per_capita"
+
+    columns_names = ['country_code', 'indicator_code', 'year', 'value', 'source']
+    values = [
+        ["AFG", "co-emissions-per-capita", 1949, float("0.0019921463"), "owid"],
+        ["AFG", "co-emissions-per-capita", 1950, float("nan"), "owid"],
+    ]
+    expected_df = pd.DataFrame(values, columns=columns_names) 
+
+    actual_df = owid_indicators_to_frame(csv_bytes, indicator_code, value_column)
+
+    pd.testing.assert_frame_equal(actual_df, expected_df)
+
+
+def test_owid_indicators_to_frame_empty_file():
+    csv_bytes = b"entity,code,year,emissions_total_per_capita\n"
+
+    indicator_code = "co-emissions-per-capita"
+    value_column = "emissions_total_per_capita"
+
+    columns_names = ['country_code', 'indicator_code', 'year', 'value', 'source']
+
+    actual_df = owid_indicators_to_frame(csv_bytes, indicator_code, value_column)
+
+    assert list(actual_df.columns) == columns_names
+    assert len(actual_df) == 0
+    assert actual_df['year'].dtype == 'int64'
+    assert actual_df['value'].dtype == 'float64'
+    
