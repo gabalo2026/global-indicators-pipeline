@@ -1,3 +1,4 @@
+import pandas as pd
 from config.settings import Settings
 
 
@@ -15,3 +16,8 @@ def get_country_info(countries):
         } 
         for country in countries
     ]
+
+
+def countries_to_frame(countries):
+    columns_names = ['country_code', 'country_name', 'region', 'income_level']
+    return pd.DataFrame(get_country_info(countries), columns=columns_names)
