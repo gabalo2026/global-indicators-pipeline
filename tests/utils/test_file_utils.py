@@ -17,6 +17,17 @@ def test_get_folder_path(base_path, source, dataset_name, batch_id):
     assert expected == Path(actual).parts[:]
 
 
+@pytest.mark.parametrize("base_path, table, batch_id", [
+    ("temp", "indicators", "2026-10-30"),
+    ("temp", "countries", "2026-10-30"),
+], ids=["indicators", "countries"])
+def test_get_silver_path(base_path, table, batch_id):
+    expected = (base_path, table, f"ingest_date={batch_id}")
+    actual = fu.get_silver_path(base_path, table, batch_id)
+
+    assert expected == Path(actual).parts[:]
+
+
 @pytest.mark.parametrize("path", [
     ("folder_01"),
     ("folder_01/folder_02/folder_03"),
@@ -78,4 +89,5 @@ def test_is_file_fresh(tmp_path, file_name, age, limit, expected, create_file):
     actual = fu.is_file_fresh(file_path, limit)
 
     assert actual == expected
+
 
