@@ -103,6 +103,53 @@ def test_world_bank_indicators_to_frame_null_value():
     pd.testing.assert_frame_equal(actual_df, expected_df)
 
 
+def test_world_bank_indicators_to_frame_empty_country_code():
+    indicator = [
+        {
+            "indicator": {
+                "id": "SP.POP.TOTL",
+                "value": "Population, total"
+            },
+            "country": {
+                "id": "ZH",
+                "value": "Africa Eastern and Southern"
+            },
+            "countryiso3code": "",
+            "date": "2021",
+            "value": None,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+        },
+		{
+            "indicator": {
+                "id": "SP.POP.TOTL",
+                "value": "Population, total"
+            },
+            "country": {
+                "id": "ZH",
+                "value": "Africa Eastern and Southern"
+            },
+            "countryiso3code": "AFE",
+            "date": "2022",
+            "value": 788844284,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+        }
+    ]
+
+    columns_names = ['country_code', 'indicator_code', 'year', 'value', 'source']
+    values = [
+        ["AFE", "SP.POP.TOTL", 2022, float("788844284"), "world_bank"],
+    ]
+    expected_df = pd.DataFrame(values, columns=columns_names)
+
+    actual_df = world_bank_indicators_to_frame(indicator, "SP.POP.TOTL")
+
+    pd.testing.assert_frame_equal(actual_df, expected_df)
+
+
 def test_owid_indicators_to_frame():
     csv_bytes = b"entity,code,year,emissions_total_per_capita\n"
     csv_bytes += b"Afghanistan,AFG,1949,0.0019921463\n"
@@ -138,4 +185,27 @@ def test_owid_indicators_to_frame_empty_file():
     assert len(actual_df) == 0
     assert actual_df['year'].dtype == 'int64'
     assert actual_df['value'].dtype == 'float64'
-    
+
+
+def test_owid_indicators_to_frame_aggregates_removed_kosovo_mapped():
+    csv_bytes = b"entity,code,year,emissions_total_per_capita\n"
+    csv_bytes += b"Afghanistan,AFG,1949,0.0019921463\n"
+    csv_bytes += b"a_group,,1951,0.0019921463\n"
+    csv_bytes += b"Kosovo,OWID_KOS,1951,0.9876543\n"
+    csv_bytes += b"the_world,OWID_WRL,1952,0.53981173\n"
+    csv_bytes += b"Albania,ALB,1952,\n"
+
+    indicator_code = "co-emissions-per-capita"
+    value_column = "emissions_total_per_capita"
+
+    columns_names = ['country_code', 'indicator_code', 'year', 'value', 'source']
+    values = [
+        ["AFG", "co-emissions-per-capita", 1949, float("0.0019921463"), "owid"],
+        ["XKX", "co-emissions-per-capita", 1951, float("0.9876543"), "owid"],
+        ["ALB", "co-emissions-per-capita", 1952, float("nan"), "owid"],
+    ]
+    expected_df = pd.DataFrame(values, columns=columns_names) 
+
+    actual_df = owid_indicators_to_frame(csv_bytes, indicator_code, value_column)
+
+    pd.testing.assert_frame_equal(actual_df, expected_df)
